@@ -1,5 +1,3 @@
-import fs from "fs/promises"
-import path from "path"
 import { BatchSummaryCards } from "@/components/report/BatchSummaryCards"
 import { LeetCodeStatsChart } from "@/components/report/LeetCodeStatsChart"
 import { GithubProfilesChart } from "@/components/report/GithubProfilesChart"
@@ -9,6 +7,7 @@ import GapAnalysisSection from "@/components/report/GapAnalysisSection"
 import InterventionPlan from "@/components/report/InterventionPlan"
 import { StudentResult } from "@/components/report/types"
 import { ThemeToggle } from "@/components/ThemeToggle"
+import { buildSampleStudents } from "@/data/sample-students"
 
 function calculateJRI(student: StudentResult) {
   const leetcode = student.leetcode?.data?.difficultyStats;
@@ -33,18 +32,9 @@ function calculateJRI(student: StudentResult) {
   };
 }
 
-export default async function PreviewReportPage() {
-  const filePath = path.join(process.cwd(), "../../results/student-results.json");
-  
-  let rawStudents: StudentResult[] = [];
-  try {
-    const data = await fs.readFile(filePath, "utf-8");
-    rawStudents = JSON.parse(data);
-  } catch (error) {
-    console.error("Failed to read student results:", error);
-  }
-
-  const students = rawStudents.map(calculateJRI);
+// This page is public, so it only ever shows invented students.
+export default function PreviewReportPage() {
+  const students = buildSampleStudents().map(calculateJRI);
   
   const totalStudents = students.length;
   const avgJRI = students.reduce((acc, s) => acc + s.jriScore, 0) / Math.max(1, totalStudents);
@@ -87,7 +77,7 @@ export default async function PreviewReportPage() {
         <div>
           <h1 className="text-4xl font-extrabold tracking-tight mb-2 text-primary">Batch Evaluation Report</h1>
           <p className="text-muted-foreground text-lg max-w-2xl">
-            Strategic analysis of the current batch's placement readiness and technical depth.
+            A sample report on an invented batch, showing what a college sees.
           </p>
         </div>
         <div className="flex items-center gap-3 bg-primary/5 px-4 py-2 rounded-xl border border-primary/10 backdrop-blur-sm self-start md:self-auto shadow-sm">

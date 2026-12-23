@@ -146,3 +146,8 @@ vite.config.ts.timestamp-*
 
 packages/project-analyzer/gilamran-test
 packages/project-analyzer/gilamran-test/
+
+# Student data. Never commit exports, harness output or anything derived from them.
+/results/
+*.xlsx
+*.csv
