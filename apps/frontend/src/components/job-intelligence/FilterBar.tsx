@@ -37,7 +37,7 @@ export function FilterBar({ loading, onAnalyze }: FilterBarProps) {
     <div className="flex flex-wrap items-end gap-3">
       <div className="flex-1 min-w-[180px]">
         <label className="text-xs text-muted-foreground mb-1 block">Role</label>
-        <Select value={role} onValueChange={setRole} disabled={loading}>
+        <Select value={role} onValueChange={(value) => value && setRole(value)} disabled={loading}>
           <SelectTrigger>
             <SelectValue />
           </SelectTrigger>
@@ -49,7 +49,7 @@ export function FilterBar({ loading, onAnalyze }: FilterBarProps) {
 
       <div className="flex-1 min-w-[140px]">
         <label className="text-xs text-muted-foreground mb-1 block">Experience</label>
-        <Select value={experience} onValueChange={setExperience} disabled={loading}>
+        <Select value={experience} onValueChange={(value) => value && setExperience(value)} disabled={loading}>
           <SelectTrigger>
             <SelectValue />
           </SelectTrigger>
@@ -61,7 +61,7 @@ export function FilterBar({ loading, onAnalyze }: FilterBarProps) {
 
       <div className="flex-1 min-w-[140px]">
         <label className="text-xs text-muted-foreground mb-1 block">Salary</label>
-        <Select value={salary} onValueChange={setSalary} disabled={loading}>
+        <Select value={salary} onValueChange={(value) => value && setSalary(value)} disabled={loading}>
           <SelectTrigger>
             <SelectValue />
           </SelectTrigger>

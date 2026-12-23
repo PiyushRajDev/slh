@@ -75,7 +75,7 @@ export async function extractSkillsFromJobs(
   const cachedMap = new Map<string, ExtractedSkill[]>(
     cached
       .filter(c => c.extractedSkills != null)
-      .map(c => [c.url, c.extractedSkills as ExtractedSkill[]])
+      .map(c => [c.url, c.extractedSkills as unknown as ExtractedSkill[]])
   );
 
   // Separate jobs needing extraction from those already cached

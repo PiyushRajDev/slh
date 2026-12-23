@@ -426,6 +426,7 @@ model Capability {
   slug              String              @unique
   name              String
   category          String
+  synonyms          Json?
   recommendation    String?
   projectSuggestion String?
   profiles          ProfileCapability[]

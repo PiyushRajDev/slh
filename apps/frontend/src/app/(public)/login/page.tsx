@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState, startTransition } from "react";
+import { FormEvent, useEffect, useState, startTransition, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { PageShell } from "@/components/app/page-shell";
@@ -18,9 +18,10 @@ import { login } from "@/lib/api-client";
 import { setSessionTokens } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 import { ArrowRight, FolderGit2, LockKeyhole, ShieldCheck } from "lucide-react";
+import { FullPageLoader } from "@/components/app/full-page-loader";
 import { useAuth } from "@/components/app/auth-context";
 
-export default function LoginPage() {
+function LoginPageContent() {
   const router = useRouter();
   const { user, loading, refresh } = useAuth();
   const [email, setEmail] = useState("");
@@ -29,7 +30,9 @@ export default function LoginPage() {
   const [submitting, setSubmitting] = useState(false);
 
   const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get("callbackUrl") || "/dashboard";
+  // Only follow paths on this site, so a login link cannot send people elsewhere.
+  const requested = searchParams.get("callbackUrl") ?? "";
+  const callbackUrl = /^\/(?![/\\])/.test(requested) ? requested : "/dashboard";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -37,7 +40,7 @@ export default function LoginPage() {
     setError("");
 
     try {
-      const response = await login(email, password);
+      await login(email, password);
       await refresh();
       startTransition(() => router.push(callbackUrl));
     } catch (submitError) {
@@ -165,5 +168,14 @@ export default function LoginPage() {
         </Card>
       </div>
     </PageShell>
+  );
+}
+
+// useSearchParams needs a Suspense boundary for the page to be prerendered.
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<FullPageLoader />}>
+      <LoginPageContent />
+    </Suspense>
   );
 }

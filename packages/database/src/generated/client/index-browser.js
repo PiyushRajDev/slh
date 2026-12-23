@@ -366,6 +366,7 @@ exports.Prisma.CapabilityScalarFieldEnum = {
   slug: 'slug',
   name: 'name',
   category: 'category',
+  synonyms: 'synonyms',
   recommendation: 'recommendation',
   projectSuggestion: 'projectSuggestion',
   createdAt: 'createdAt',

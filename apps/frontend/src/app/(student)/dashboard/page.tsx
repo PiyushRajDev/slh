@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, Suspense } from "react";
+import { FullPageLoader } from "@/components/app/full-page-loader";
 import Link from "next/link";
 import { formatDistanceToNow } from "date-fns";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -76,7 +77,7 @@ const TABS = [
 
 type TabId = (typeof TABS)[number]["id"];
 
-export default function DashboardPage() {
+function DashboardPageContent() {
   const searchParams = useSearchParams();
   const isDenied = searchParams.get("denied") === "1";
   const [activeTab, setActiveTab] = useState<TabId>("overview");
@@ -1342,5 +1343,14 @@ function PublicityTab({ profile }: { profile: AuthMeResponse["data"]["user"] | n
         </Card>
       </div>
     </div>
+  );
+}
+
+// useSearchParams needs a Suspense boundary for the page to be prerendered.
+export default function DashboardPage() {
+  return (
+    <Suspense fallback={<FullPageLoader />}>
+      <DashboardPageContent />
+    </Suspense>
   );
 }

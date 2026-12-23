@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { PageShell } from "@/components/app/page-shell";
-import { GitHubConnectedContent } from "@/app/github-connected/github-connected-content";
+import { GitHubConnectedContent } from "./github-connected-content";
 
 export default function GitHubConnectedPage() {
   return (

@@ -22334,6 +22334,7 @@ export namespace Prisma {
     slug: number
     name: number
     category: number
+    synonyms: number
     recommendation: number
     projectSuggestion: number
     createdAt: number
@@ -22369,6 +22370,7 @@ export namespace Prisma {
     slug?: true
     name?: true
     category?: true
+    synonyms?: true
     recommendation?: true
     projectSuggestion?: true
     createdAt?: true
@@ -22453,6 +22455,7 @@ export namespace Prisma {
     slug: string
     name: string
     category: string
+    synonyms: JsonValue | null
     recommendation: string | null
     projectSuggestion: string | null
     createdAt: Date
@@ -22481,6 +22484,7 @@ export namespace Prisma {
     slug?: boolean
     name?: boolean
     category?: boolean
+    synonyms?: boolean
     recommendation?: boolean
     projectSuggestion?: boolean
     createdAt?: boolean
@@ -22495,6 +22499,7 @@ export namespace Prisma {
     slug?: boolean
     name?: boolean
     category?: boolean
+    synonyms?: boolean
     recommendation?: boolean
     projectSuggestion?: boolean
     createdAt?: boolean
@@ -22506,6 +22511,7 @@ export namespace Prisma {
     slug?: boolean
     name?: boolean
     category?: boolean
+    synonyms?: boolean
     recommendation?: boolean
     projectSuggestion?: boolean
     createdAt?: boolean
@@ -22517,13 +22523,14 @@ export namespace Prisma {
     slug?: boolean
     name?: boolean
     category?: boolean
+    synonyms?: boolean
     recommendation?: boolean
     projectSuggestion?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type CapabilityOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "name" | "category" | "recommendation" | "projectSuggestion" | "createdAt" | "updatedAt", ExtArgs["result"]["capability"]>
+  export type CapabilityOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "name" | "category" | "synonyms" | "recommendation" | "projectSuggestion" | "createdAt" | "updatedAt", ExtArgs["result"]["capability"]>
   export type CapabilityInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     profiles?: boolean | Capability$profilesArgs<ExtArgs>
     learningResources?: boolean | Capability$learningResourcesArgs<ExtArgs>
@@ -22543,6 +22550,7 @@ export namespace Prisma {
       slug: string
       name: string
       category: string
+      synonyms: Prisma.JsonValue | null
       recommendation: string | null
       projectSuggestion: string | null
       createdAt: Date
@@ -22976,6 +22984,7 @@ export namespace Prisma {
     readonly slug: FieldRef<"Capability", 'String'>
     readonly name: FieldRef<"Capability", 'String'>
     readonly category: FieldRef<"Capability", 'String'>
+    readonly synonyms: FieldRef<"Capability", 'Json'>
     readonly recommendation: FieldRef<"Capability", 'String'>
     readonly projectSuggestion: FieldRef<"Capability", 'String'>
     readonly createdAt: FieldRef<"Capability", 'DateTime'>
@@ -29190,6 +29199,7 @@ export namespace Prisma {
     slug: 'slug',
     name: 'name',
     category: 'category',
+    synonyms: 'synonyms',
     recommendation: 'recommendation',
     projectSuggestion: 'projectSuggestion',
     createdAt: 'createdAt',
@@ -31022,6 +31032,7 @@ export namespace Prisma {
     slug?: StringFilter<"Capability"> | string
     name?: StringFilter<"Capability"> | string
     category?: StringFilter<"Capability"> | string
+    synonyms?: JsonNullableFilter<"Capability">
     recommendation?: StringNullableFilter<"Capability"> | string | null
     projectSuggestion?: StringNullableFilter<"Capability"> | string | null
     createdAt?: DateTimeFilter<"Capability"> | Date | string
@@ -31035,6 +31046,7 @@ export namespace Prisma {
     slug?: SortOrder
     name?: SortOrder
     category?: SortOrder
+    synonyms?: SortOrderInput | SortOrder
     recommendation?: SortOrderInput | SortOrder
     projectSuggestion?: SortOrderInput | SortOrder
     createdAt?: SortOrder
@@ -31051,6 +31063,7 @@ export namespace Prisma {
     NOT?: CapabilityWhereInput | CapabilityWhereInput[]
     name?: StringFilter<"Capability"> | string
     category?: StringFilter<"Capability"> | string
+    synonyms?: JsonNullableFilter<"Capability">
     recommendation?: StringNullableFilter<"Capability"> | string | null
     projectSuggestion?: StringNullableFilter<"Capability"> | string | null
     createdAt?: DateTimeFilter<"Capability"> | Date | string
@@ -31064,6 +31077,7 @@ export namespace Prisma {
     slug?: SortOrder
     name?: SortOrder
     category?: SortOrder
+    synonyms?: SortOrderInput | SortOrder
     recommendation?: SortOrderInput | SortOrder
     projectSuggestion?: SortOrderInput | SortOrder
     createdAt?: SortOrder
@@ -31081,6 +31095,7 @@ export namespace Prisma {
     slug?: StringWithAggregatesFilter<"Capability"> | string
     name?: StringWithAggregatesFilter<"Capability"> | string
     category?: StringWithAggregatesFilter<"Capability"> | string
+    synonyms?: JsonNullableWithAggregatesFilter<"Capability">
     recommendation?: StringNullableWithAggregatesFilter<"Capability"> | string | null
     projectSuggestion?: StringNullableWithAggregatesFilter<"Capability"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Capability"> | Date | string
@@ -33167,6 +33182,7 @@ export namespace Prisma {
     slug: string
     name: string
     category: string
+    synonyms?: NullableJsonNullValueInput | InputJsonValue
     recommendation?: string | null
     projectSuggestion?: string | null
     createdAt?: Date | string
@@ -33180,6 +33196,7 @@ export namespace Prisma {
     slug: string
     name: string
     category: string
+    synonyms?: NullableJsonNullValueInput | InputJsonValue
     recommendation?: string | null
     projectSuggestion?: string | null
     createdAt?: Date | string
@@ -33193,6 +33210,7 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     category?: StringFieldUpdateOperationsInput | string
+    synonyms?: NullableJsonNullValueInput | InputJsonValue
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
     projectSuggestion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -33206,6 +33224,7 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     category?: StringFieldUpdateOperationsInput | string
+    synonyms?: NullableJsonNullValueInput | InputJsonValue
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
     projectSuggestion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -33219,6 +33238,7 @@ export namespace Prisma {
     slug: string
     name: string
     category: string
+    synonyms?: NullableJsonNullValueInput | InputJsonValue
     recommendation?: string | null
     projectSuggestion?: string | null
     createdAt?: Date | string
@@ -33230,6 +33250,7 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     category?: StringFieldUpdateOperationsInput | string
+    synonyms?: NullableJsonNullValueInput | InputJsonValue
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
     projectSuggestion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -33241,6 +33262,7 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     category?: StringFieldUpdateOperationsInput | string
+    synonyms?: NullableJsonNullValueInput | InputJsonValue
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
     projectSuggestion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -35030,6 +35052,7 @@ export namespace Prisma {
     slug?: SortOrder
     name?: SortOrder
     category?: SortOrder
+    synonyms?: SortOrder
     recommendation?: SortOrder
     projectSuggestion?: SortOrder
     createdAt?: SortOrder
@@ -40375,6 +40398,7 @@ export namespace Prisma {
     slug: string
     name: string
     category: string
+    synonyms?: NullableJsonNullValueInput | InputJsonValue
     recommendation?: string | null
     projectSuggestion?: string | null
     createdAt?: Date | string
@@ -40387,6 +40411,7 @@ export namespace Prisma {
     slug: string
     name: string
     category: string
+    synonyms?: NullableJsonNullValueInput | InputJsonValue
     recommendation?: string | null
     projectSuggestion?: string | null
     createdAt?: Date | string
@@ -40442,6 +40467,7 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     category?: StringFieldUpdateOperationsInput | string
+    synonyms?: NullableJsonNullValueInput | InputJsonValue
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
     projectSuggestion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -40454,6 +40480,7 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     category?: StringFieldUpdateOperationsInput | string
+    synonyms?: NullableJsonNullValueInput | InputJsonValue
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
     projectSuggestion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -40658,6 +40685,7 @@ export namespace Prisma {
     slug: string
     name: string
     category: string
+    synonyms?: NullableJsonNullValueInput | InputJsonValue
     recommendation?: string | null
     projectSuggestion?: string | null
     createdAt?: Date | string
@@ -40670,6 +40698,7 @@ export namespace Prisma {
     slug: string
     name: string
     category: string
+    synonyms?: NullableJsonNullValueInput | InputJsonValue
     recommendation?: string | null
     projectSuggestion?: string | null
     createdAt?: Date | string
@@ -40698,6 +40727,7 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     category?: StringFieldUpdateOperationsInput | string
+    synonyms?: NullableJsonNullValueInput | InputJsonValue
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
     projectSuggestion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -40710,6 +40740,7 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     category?: StringFieldUpdateOperationsInput | string
+    synonyms?: NullableJsonNullValueInput | InputJsonValue
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
     projectSuggestion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string

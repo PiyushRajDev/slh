@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import Link from "next/link";
 import { PageShell } from "@/components/app/page-shell";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getBatchAnalytics, getAdminAlerts, getLatestAnalysis, ApiError } from "@/lib/api-client";
+import { FullPageLoader } from "@/components/app/full-page-loader";
 import { useAuth } from "@/components/app/auth-context";
 import { isAdmin } from "@/lib/auth";
 import {
@@ -26,7 +27,7 @@ import {
   Briefcase,
 } from "lucide-react";
 
-export default function AdminDashboardPage() {
+function AdminDashboardPageContent() {
   const searchParams = useSearchParams();
   const isDenied = searchParams.get("denied") === "1";
   const [analytics, setAnalytics] = useState<any>(null);
@@ -214,5 +215,14 @@ export default function AdminDashboardPage() {
         </CardContent>
       </Card>
     </PageShell>
+  );
+}
+
+// useSearchParams needs a Suspense boundary for the page to be prerendered.
+export default function AdminDashboardPage() {
+  return (
+    <Suspense fallback={<FullPageLoader />}>
+      <AdminDashboardPageContent />
+    </Suspense>
   );
 }

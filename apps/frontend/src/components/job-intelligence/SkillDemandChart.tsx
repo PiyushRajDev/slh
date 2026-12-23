@@ -47,7 +47,7 @@ export function SkillDemandChart({ skills }: SkillDemandChartProps) {
           <XAxis type="number" domain={[0, 100]} tickFormatter={v => `${v}%`} tick={{ fontSize: 11 }} />
           <YAxis type="category" dataKey="name" width={120} tick={{ fontSize: 12 }} />
           <Tooltip
-            formatter={(value: number) => [`${value}%`, "Frequency"]}
+            formatter={(value) => [`${value}%`, "Frequency"]}
             contentStyle={{ background: '#1e293b', border: '1px solid #334155', borderRadius: 6 }}
           />
           <Bar dataKey="frequencyPercent" radius={[0, 4, 4, 0]}>

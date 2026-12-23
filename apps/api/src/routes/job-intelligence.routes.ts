@@ -140,7 +140,7 @@ router.get(
     const principal = req.auth?.principal;
     if (!principal) { res.status(401).json({ error: 'Unauthorized' }); return; }
 
-    const reportId = req.params.id;
+    const reportId = String(req.params.id);
 
     const student = await prisma.student.findUnique({
       where: { userId: principal.userId },
@@ -241,7 +241,7 @@ router.get(
     if (!student) { res.status(404).json({ error: 'Student not found' }); return; }
 
     const report = await prisma.jobIntelligenceReport.findUnique({
-      where: { id: req.params.id },
+      where: { id: String(req.params.id) },
     });
     if (!report) { res.status(404).json({ error: 'Report not found' }); return; }
     if (report.studentId !== student.id) { res.status(403).json({ error: 'Forbidden' }); return; }
@@ -266,7 +266,7 @@ router.post(
     if (!student) { res.status(404).json({ error: 'Student not found' }); return; }
 
     const report = await prisma.jobIntelligenceReport.findUnique({
-      where: { id: req.params.id },
+      where: { id: String(req.params.id) },
       select: { studentId: true, status: true },
     });
     if (!report) { res.status(404).json({ error: 'Report not found' }); return; }
@@ -277,7 +277,7 @@ router.post(
     }
 
     await prisma.jobIntelligenceReport.update({
-      where: { id: req.params.id },
+      where: { id: String(req.params.id) },
       data: {
         status: 'FAILED',
         error: JSON.stringify({ stage: 'cancelled', message: 'Cancelled by user', retryable: false }),
