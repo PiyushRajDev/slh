@@ -30,12 +30,11 @@ SLH is designed for **students, colleges, and recruiters** who want outcomes bas
   - DSA / problem-solving data
   - Academic context
 - Produces a **college-configurable readiness score**
-- Fully versioned and auditable
+- Versioned, and reproducible from the stored inputs and date
 
 ### 3. Async, Scalable Architecture
 - All heavy analysis runs in background workers
 - API servers remain stateless and fast
-- Designed to scale from **500 → 500,000 students**
 
 ---
 ## 🏗️ Repository Structure (Monorepo)
@@ -61,7 +60,7 @@ slh/
 ## 🧩 Design Principles
 
 - **Deterministic over probabilistic**  
-  No AI in scoring. Same input → same output.
+  No AI in scoring. The same input and date give the same output.
 
 - **Late interpretation binding**  
   Projects are evaluated under multiple valid lenses before selecting the best fit.
@@ -73,7 +72,7 @@ slh/
   Evaluation logic is isolated from APIs, jobs, and infrastructure.
 
 - **Production realism**  
-  Built for real college pilots, not demo metrics.
+  Designed around how colleges evaluate student work.
 
 ---
 
@@ -166,7 +165,7 @@ npm run dev
 ```
 
 ### Start the Frontend Web App
-The frontend is a React application powered by Vite.
+The frontend is a Next.js application, on http://localhost:3001.
 
 ```bash
 cd apps/frontend
@@ -185,7 +184,27 @@ npx tsx --env-file=../../apps/api/.env test-urls.ts
 
 This script will analyze a list of popular repositories (or any URLs you add to `test-urls.ts`) and output their detected profiles, confidence scores, and anti-gaming flags.
 
-## 6. Troubleshooting
+## 6. Tests and checks
+
+```bash
+npm test            # scoring engine
+npm run typecheck   # every app and package
+npm run build       # frontend
+```
+
+CI runs all three on every pull request.
+
+To create the first admin, set `SUPERADMIN_EMAIL` and `SUPERADMIN_PASSWORD` and run `npx tsx --env-file=.env scripts/setup-superadmin.ts` in `apps/api`.
+
+## 7. Status and known limits
+
+SLH is a finished project and is no longer in active development.
+
+- The API still has its own copy of the score formula in `apps/api/src/utils/jri-logic.ts`. It should use the tested `packages/jri-engine` instead.
+- The project analyzer is checked by scripts that need a GitHub token and network access, not by automated tests.
+- The Prisma schema and the migrations have drifted apart, so set up a new database with `prisma db push`.
+
+## 8. Troubleshooting
 
 - **Redis Connection Errors:** Ensure your local Redis server is actually running (`redis-cli ping` should return `PONG`).
 - **GitHub Rate Limits (`401` or `403` Errors in Analyzer):** Verify that your `GITHUB_TOKEN` in `apps/api/.env` is valid and hasn't expired.

@@ -6,9 +6,9 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "echo 'Run apps individually'",
-    "lint": "echo 'Add later'",
-    "test": "echo 'Add later'"
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "tsx --test \"packages/*/tests/*.test.ts\"",
+    "build": "npm run build --workspace apps/frontend"
   },
   "dependencies": {
     "@prisma/client": "^7.4.2",
