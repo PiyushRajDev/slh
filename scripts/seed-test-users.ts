@@ -38,6 +38,12 @@ type SeedUser = {
     };
 };
 
+// These accounts include an admin, so their password must not be in the repository.
+const testPassword = process.env.SEED_PASSWORD ?? "";
+if (!testPassword) {
+    throw new Error("Set SEED_PASSWORD to the password the test accounts should use");
+}
+
 const collegeSeed = {
     name: "Skill Lighthouse Test College",
     shortName: "SLHTEST",
@@ -49,18 +55,18 @@ const collegeSeed = {
 const userSeeds: SeedUser[] = [
     {
         email: "superadmin.test@slh.com",
-        password: "REMOVED",
+        password: testPassword,
         role: Role.SUPER_ADMIN
     },
     {
         email: "admin.test@slh.com",
-        password: "REMOVED",
+        password: testPassword,
         role: Role.ADMIN,
         collegeShortName: collegeSeed.shortName
     },
     {
         email: "student1.test@slh.com",
-        password: "REMOVED",
+        password: testPassword,
         role: Role.STUDENT,
         collegeShortName: collegeSeed.shortName,
         student: {
@@ -75,7 +81,7 @@ const userSeeds: SeedUser[] = [
     },
     {
         email: "student2.test@slh.com",
-        password: "REMOVED",
+        password: testPassword,
         role: Role.STUDENT,
         collegeShortName: collegeSeed.shortName,
         student: {
