@@ -6,11 +6,9 @@ import { clamp, round } from '../utils';
  * Uses the average of the student's completed project analyses.
  */
 export function computeProjectsSnapshot(analyses: ProjectAnalysisInput[]): ProjectsSnapshot {
-    const scores = analyses
-        .map(a => a.overallScore)
-        .filter(s => Number.isFinite(s));
+    const scored = analyses.filter(a => Number.isFinite(a.overallScore));
 
-    if (scores.length === 0) {
+    if (scored.length === 0) {
         return {
             analysesCount: 0,
             latestScore: 0,
@@ -23,7 +21,7 @@ export function computeProjectsSnapshot(analyses: ProjectAnalysisInput[]): Proje
 
     // Analyses should be sorted newest-first by the caller.
     // Defensive: sort by createdAt descending.
-    const sorted = [...analyses].sort(
+    const sorted = [...scored].sort(
         (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
     );
     const sortedScores = sorted.map(a => a.overallScore);

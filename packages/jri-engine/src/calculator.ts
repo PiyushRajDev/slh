@@ -19,10 +19,11 @@ export const ALGORITHM_VERSION = 'jri-v2.0';
 
 /**
  * Deterministic JRI calculator.
- * Same input always produces the same output — no network calls, no randomness.
+ * The same input and `asOf` date always produce the same output — no network
+ * calls, no randomness.
  *
  * Formula:
- *   JRI = (W_github * S_github) + (W_dsa * S_dsa) + (W_projects * S_projects)
+ *   JRI = (W_dsa * S_dsa) + (W_projects * S_projects)
  *       + (W_academic * S_academic) + (W_hackathon * S_hackathon)
  *
  * All component scores are 0–100. Weights are normalized to sum to 1.0.
@@ -40,7 +41,7 @@ export function calculateJRI(input: JRIInput): JRIResult {
     const academicResult = scoreAcademic(input.academic);
 
     const hackathonResult = input.hackathons?.length
-        ? scoreHackathon(input.hackathons)
+        ? scoreHackathon(input.hackathons, input.asOf ? new Date(input.asOf) : new Date())
         : emptyBreakdown();
 
     // ── Normalize weights ──

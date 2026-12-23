@@ -50,6 +50,12 @@ export interface NormalizedWeights {
 // ─── Calculator Input ──────────────────────────────────────────
 
 export interface JRIInput {
+    /**
+     * Date the score is calculated for, as an ISO string. It decides which
+     * hackathons count as recent. Store it with the result so that the score
+     * can be reproduced. Defaults to today.
+     */
+    asOf?: string;
     dsaProfiles?: DSAProfileInput[];
     projectAnalyses?: ProjectAnalysisInput[];
     academic?: AcademicInput;
