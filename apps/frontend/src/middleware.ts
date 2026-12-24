@@ -4,7 +4,7 @@ import { jwtVerify } from "jose";
 
 const PROTECTED_PREFIXES = ["/dashboard", "/admin", "/analyze", "/analysis", "/onboard"];
 const AUTH_PAGES = ["/login", "/register"];
-const JWT_SECRET = process.env.JWT_SECRET || "any_random_32char_string_here!!";
+const JWT_SECRET = process.env.JWT_SECRET ?? "";
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;

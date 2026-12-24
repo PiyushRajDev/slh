@@ -49,7 +49,7 @@ export default function GapAnalysisSection({ risks }: GapAnalysisSectionProps) {
             <Fingerprint className="h-5 w-5 opacity-80" />
             <CardTitle className="text-xl font-bold">Why is this happening?</CardTitle>
           </div>
-          <CardDescription className="text-primary-foreground/70">Underlying root causes (AI Analysis)</CardDescription>
+          <CardDescription className="text-primary-foreground/70">Underlying root causes</CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">
           {rootCauses.map((cause, i) => (

@@ -11,7 +11,7 @@
     "build": "npm run build --workspace apps/frontend"
   },
   "dependencies": {
-    "@prisma/client": "^7.4.2",
+    "@prisma/client": "^7.10.1",
     "axios": "^1.14.0",
     "bottleneck": "^2.19.5",
     "express": "^5.2.1",
