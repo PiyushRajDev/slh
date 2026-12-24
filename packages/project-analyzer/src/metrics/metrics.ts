@@ -5,7 +5,7 @@ import fg from 'fast-glob';
 import { Octokit } from '@octokit/rest';
 import fetch from 'node-fetch';
 import * as https from 'https';
-import simpleGit from 'simple-git';
+import { simpleGit } from 'simple-git';
 
 export interface RawMetrics {
     // Group A: Code Quality

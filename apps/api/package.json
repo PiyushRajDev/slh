@@ -22,7 +22,7 @@
     "ioredis": "^5.10.0",
     "jsonwebtoken": "^9.0.3",
     "pg": "^8.19.0",
-    "resend": "^4.0.0"
+    "resend": "^6.51.2"
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",

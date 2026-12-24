@@ -2,7 +2,7 @@ import { promises as fs } from "fs";
 import { tmpdir } from "os";
 import * as path from "path";
 import { v4 as uuidv4 } from "uuid";
-import simpleGit from "simple-git";
+import { simpleGit } from 'simple-git';
 
 const GITHUB_URL_REGEX =
     /^https:\/\/github\.com\/([a-zA-Z0-9_.-]+)\/([a-zA-Z0-9_.-]+)\/?$/;
@@ -54,7 +54,7 @@ export async function withClonedRepo<T>(
                 () =>
                     reject(
                         new Error(
-                            `Clone timed out after 30s for repo: ${sanitizeUrl(repoUrl)}`
+                            `Clone timed out after ${CLONE_TIMEOUT_MS / 1000}s for repo: ${sanitizeUrl(repoUrl)}`
                         )
                     ),
                 CLONE_TIMEOUT_MS
