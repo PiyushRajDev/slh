@@ -3,7 +3,7 @@ import { jwtVerify } from "jose";
 
 const ACCESS_TOKEN_KEY = "accessToken";
 const REFRESH_TOKEN_KEY = "refreshToken";
-const JWT_SECRET = process.env.JWT_SECRET || "any_random_32char_string_here!!";
+const JWT_SECRET = process.env.JWT_SECRET ?? "";
 const CLOCK_SKEW_ALLOWED_MS = 30; // seconds for jose clockTolerance
 
 export interface SessionUser {
